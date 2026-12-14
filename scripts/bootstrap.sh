@@ -2,6 +2,7 @@
 set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo 'Run as root'; exit 1; }
 [[ $(dpkg --print-architecture) == armhf ]] || { echo 'Expected armhf'; exit 1; }
+# shellcheck source=/dev/null
 . /etc/os-release
 [[ ${ID:-} == debian || ${ID:-} == ubuntu ]] || { echo 'Unsupported base'; exit 1; }
 apt-get update
